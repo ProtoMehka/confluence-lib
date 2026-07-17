@@ -1,9 +1,10 @@
-package com.crypticlife.confluencelib.impl;
+package fr.protosrv.confluencelib.impl;
 
-import com.crypticlife.confluencelib.api.ConfluenceAPI;
-import com.crypticlife.confluencelib.api.Gauge;
-import com.crypticlife.confluencelib.api.GaugeDefinition;
-import com.crypticlife.confluencelib.api.GaugeThresholdReachedEvent;
+import fr.protosrv.confluencelib.api.ConfluenceAPI;
+import fr.protosrv.confluencelib.api.Gauge;
+import fr.protosrv.confluencelib.api.GaugeDefinition;
+import fr.protosrv.confluencelib.api.GaugeThresholdClearedEvent;
+import fr.protosrv.confluencelib.api.GaugeThresholdReachedEvent;
 import dev.ftb.mods.ftbteams.api.Team;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -66,6 +67,29 @@ public final class ConfluenceAPIImpl implements ConfluenceAPI {
         updateNotifiedFlagAndMaybePost(team, gaugeId, definition, gaugeTag);
     }
 
+    @Override
+    public void resetGauge(Team team, ResourceLocation gaugeId) {
+        requireDefinition(gaugeId);
+        CompoundTag gaugeTag = gaugeTag(team, gaugeId, true);
+        boolean wasNotified = gaugeTag.getBoolean(GaugeImpl.NOTIFIED_KEY);
+        gaugeTag.putFloat(GaugeImpl.LEVEL_KEY, 0f);
+        gaugeTag.put(GaugeImpl.SOURCES_KEY, new ListTag());
+        gaugeTag.putBoolean(GaugeImpl.NOTIFIED_KEY, false);
+        team.markDirty();
+        if (wasNotified) {
+            MinecraftForge.EVENT_BUS.post(new GaugeThresholdClearedEvent(team, gaugeId));
+        }
+    }
+
+    @Override
+    public void reduce(Team team, ResourceLocation gaugeId, float amount) {
+        GaugeDefinition definition = requireDefinition(gaugeId);
+        CompoundTag gaugeTag = gaugeTag(team, gaugeId, true);
+        float level = gaugeTag.getFloat(GaugeImpl.LEVEL_KEY);
+        gaugeTag.putFloat(GaugeImpl.LEVEL_KEY, Math.max(0f, level - amount));
+        updateNotifiedFlagAndMaybePost(team, gaugeId, definition, gaugeTag);
+    }
+
     /** Called by the decay ticker only; not part of the public API. */
     public void applyDecay(Team team, GaugeDefinition definition, float amount) {
         CompoundTag extraData = team.getExtraData();
@@ -99,6 +123,7 @@ public final class ConfluenceAPIImpl implements ConfluenceAPI {
         } else if (!reached && alreadyNotified) {
             gaugeTag.putBoolean(GaugeImpl.NOTIFIED_KEY, false);
             team.markDirty();
+            MinecraftForge.EVENT_BUS.post(new GaugeThresholdClearedEvent(team, gaugeId));
         } else {
             team.markDirty();
         }

@@ -1,4 +1,4 @@
-package com.crypticlife.confluencelib.api;
+package fr.protosrv.confluencelib.api;
 
 import dev.ftb.mods.ftbteams.api.Team;
 import net.minecraft.resources.ResourceLocation;

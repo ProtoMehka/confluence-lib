@@ -1,7 +1,7 @@
-package com.crypticlife.confluencelib.impl;
+package fr.protosrv.confluencelib.impl;
 
-import com.crypticlife.confluencelib.api.Gauge;
-import com.crypticlife.confluencelib.api.GaugeDefinition;
+import fr.protosrv.confluencelib.api.Gauge;
+import fr.protosrv.confluencelib.api.GaugeDefinition;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;

@@ -1,7 +1,7 @@
-package com.crypticlife.confluencelib.internal;
+package fr.protosrv.confluencelib.internal;
 
-import com.crypticlife.confluencelib.api.GaugeDefinition;
-import com.crypticlife.confluencelib.impl.ConfluenceAPIImpl;
+import fr.protosrv.confluencelib.api.GaugeDefinition;
+import fr.protosrv.confluencelib.impl.ConfluenceAPIImpl;
 import dev.ftb.mods.ftbteams.api.FTBTeamsAPI;
 import dev.ftb.mods.ftbteams.api.Team;
 import net.minecraftforge.event.TickEvent;

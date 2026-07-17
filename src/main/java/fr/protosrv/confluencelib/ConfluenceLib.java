@@ -1,6 +1,6 @@
-package com.crypticlife.confluencelib;
+package fr.protosrv.confluencelib;
 
-import com.crypticlife.confluencelib.internal.DecayTicker;
+import fr.protosrv.confluencelib.internal.DecayTicker;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
 

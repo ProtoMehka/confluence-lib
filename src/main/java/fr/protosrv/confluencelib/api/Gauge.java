@@ -1,4 +1,4 @@
-package com.crypticlife.confluencelib.api;
+package fr.protosrv.confluencelib.api;
 
 import net.minecraft.resources.ResourceLocation;
 
